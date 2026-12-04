@@ -1,0 +1,25 @@
+name: Lighter alternative
+description: Suggest a lighter or built-in replacement for a heavy package
+labels: [alternatives]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Heavy package
+      placeholder: moment
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Suggested replacement
+      placeholder: dayjs or date-fns, or the built-in Intl.DateTimeFormat
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it a good replacement for most users?
+      description: Links to docs, size comparisons or deprecation notices help.
+    validations:
+      required: true

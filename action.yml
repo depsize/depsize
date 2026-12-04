@@ -1,0 +1,60 @@
+name: depsize
+description: Comment on pull requests with how much node_modules grows, and fail on size budgets.
+author: ckgiri
+branding:
+  icon: package
+  color: green
+
+inputs:
+  budget:
+    description: Fail when the total is over this size, e.g. 150MB.
+    required: false
+  max-dep:
+    description: Fail when any direct dependency (with its dependencies) is over this size, e.g. 20MB.
+    required: false
+  max-increase:
+    description: On pull requests, fail when the total grows by more than this size, e.g. 5MB.
+    required: false
+  production:
+    description: Count only production dependencies (dependencies and optionalDependencies).
+    default: 'true'
+  working-directory:
+    description: Folder with the package.json to measure.
+    default: '.'
+  install-command:
+    description: Command that installs dependencies. Detected from the lockfile when empty (npm ci, pnpm, yarn or bun).
+    default: ''
+  comment:
+    description: Post the result as a pull request comment (updated on every push).
+    default: 'true'
+  github-token:
+    description: Token used to post the comment.
+    default: ${{ github.token }}
+  version:
+    description: depsize version from npm.
+    default: '1'
+
+outputs:
+  exceeded:
+    description: '"true" when a limit was exceeded.'
+    value: ${{ steps.depsize.outputs.exceeded }}
+  markdown:
+    description: Path of the Markdown report.
+    value: ${{ steps.depsize.outputs.markdown }}
+
+runs:
+  using: composite
+  steps:
+    - id: depsize
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/action/run.sh"
+      env:
+        INPUT_BUDGET: ${{ inputs.budget }}
+        INPUT_MAX_DEP: ${{ inputs.max-dep }}
+        INPUT_MAX_INCREASE: ${{ inputs.max-increase }}
+        INPUT_PRODUCTION: ${{ inputs.production }}
+        INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        INPUT_INSTALL_COMMAND: ${{ inputs.install-command }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_VERSION: ${{ inputs.version }}
