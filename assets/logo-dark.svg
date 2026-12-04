@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="depsize">
+  <title>depsize</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#f97316"/>
+  <path d="M32 11 51 21.5 32 32 13 21.5z" fill="#fff7ed"/>
+  <path d="M13 21.5 32 32v22L13 43.5z" fill="#fdba74"/>
+  <path d="M32 32 51 21.5v22L32 54z" fill="#ffedd5"/>
+  <g stroke="#9a3412" stroke-width="3.2" stroke-linecap="round">
+    <path d="M36.5 37.2 46.5 31.6"/>
+    <path d="M36.5 42.7 43 39.1"/>
+    <path d="M36.5 48.2 39.5 46.5"/>
+  </g>
+</svg>

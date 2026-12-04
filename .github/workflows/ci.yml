@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, format, types, coverage, package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  real-installs:
+    name: Real npm, pnpm and Bun installs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: oven-sh/setup-bun@v2
+      - run: npm ci && npm run build
+      - name: Same project, three package managers, same numbers
+        run: |
+          for pm in npm pnpm bun; do
+            mkdir -p "$RUNNER_TEMP/$pm" && cd "$RUNNER_TEMP/$pm"
+            echo '{"name":"real","private":true,"dependencies":{"express":"^5.1.0","moment":"^2.30.1"}}' > package.json
+            case $pm in
+              npm) npm install --no-audit --no-fund ;;
+              pnpm) npx -y pnpm@10 install ;;
+              bun) bun install --linker isolated ;;
+            esac
+            node "$GITHUB_WORKSPACE/dist/cli.js" --json > "$RUNNER_TEMP/$pm.json"
+            node "$GITHUB_WORKSPACE/dist/cli.js"
+            cd "$GITHUB_WORKSPACE"
+          done
+          node -e "
+            const r = (pm) => require(process.env.RUNNER_TEMP + '/' + pm + '.json');
+            const [a, b, c] = ['npm', 'pnpm', 'bun'].map(r);
+            for (const x of [b, c]) {
+              if (x.packageCount !== a.packageCount) throw new Error('package count differs: ' + x.manager);
+              if (Math.abs(x.totalSize - a.totalSize) > a.totalSize * 0.02) throw new Error('size differs: ' + x.manager);
+            }
+            console.log('npm, pnpm and bun agree:', a.packageCount, 'packages');
+          "
+
+  action:
+    name: GitHub Action on this repository
+    runs-on: ubuntu-latest
+    env:
+      # Test this commit's build instead of the published package.
+      DEPSIZE_BIN: node ${{ github.workspace }}/dist/cli.js
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build
+      - id: depsize
+        uses: ./
+        with:
+          production: 'false'
+          budget: 1GB
+          max-dep: 500MB
+          max-increase: 100MB
+          comment: 'false'
+      - run: test "${{ steps.depsize.outputs.exceeded }}" = "false"

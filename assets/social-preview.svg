@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#2a1305"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.25" r="0.6">
+      <stop offset="0" stop-color="#f97316" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <g transform="translate(84 70) scale(3.3)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#ea580c"/>
+    <path d="M32 11 51 21.5 32 32 13 21.5z" fill="#fff"/>
+    <path d="M13 21.5 32 32v22L13 43.5z" fill="#fed7aa"/>
+    <path d="M32 32 51 21.5v22L32 54z" fill="#fff" opacity=".9"/>
+    <g stroke="#ea580c" stroke-width="3.2" stroke-linecap="round">
+      <path d="M36.5 37.2 46.5 31.6"/>
+      <path d="M36.5 42.7 43 39.1"/>
+      <path d="M36.5 48.2 39.5 46.5"/>
+    </g>
+  </g>
+
+  <g font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="96" y="440" font-size="104" font-weight="800" letter-spacing="-2" fill="#fff">depsize</text>
+    <text x="98" y="500" font-size="40" font-weight="600" fill="#ffedd5">Find out what makes node_modules so big</text>
+    <text x="98" y="566" font-size="27" font-weight="400" fill="#fdba74">which packages take the most space · what removing them saves · size limits in CI</text>
+  </g>
+
+  <g font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="21">
+    <rect x="640" y="78" width="590" height="250" rx="12" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/>
+    <text x="664" y="116" fill="#fdba74">$ <tspan fill="#fff">npx depsize</tspan></text>
+    <text x="664" y="156" fill="#fed7aa">28.1 MB in 187 packages</text>
+    <text x="664" y="192" fill="#94a3b8">Dependency</text>
+    <text x="1000" y="192" text-anchor="end" fill="#94a3b8">With deps</text>
+    <text x="1204" y="192" text-anchor="end" fill="#94a3b8">Removing saves</text>
+    <text x="664" y="228" fill="#fff">eslint</text>
+    <text x="1000" y="228" text-anchor="end" fill="#fdba74">11.3 MB</text>
+    <text x="1204" y="228" text-anchor="end" fill="#4ade80">11.2 MB</text>
+    <text x="664" y="262" fill="#fff">@babel/core</text>
+    <text x="1000" y="262" text-anchor="end" fill="#fdba74">10.1 MB</text>
+    <text x="1204" y="262" text-anchor="end" fill="#4ade80">10.0 MB</text>
+    <text x="664" y="296" fill="#fff">moment</text>
+    <text x="1000" y="296" text-anchor="end" fill="#fdba74">4.5 MB</text>
+    <text x="1204" y="296" text-anchor="end" fill="#4ade80">4.5 MB</text>
+  </g>
+</svg>
